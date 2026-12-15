@@ -20,6 +20,10 @@ v0 는 12-19 일정 메모의 "장부 살아남은 신호 동일가중"을 따�
 - 시장 전체 휴장 주는 주봉에서 행 삭제
 - 국내 일봉은 `quant/ohlc_panel.py` 의 `load()` 로만 읽음. 시가총액은 stock_db(krx_stock_daily → kor_ohlcv_raw → kor_price_delisted 순)에서 리밸런싱 날짜만 읽고 `cache/mcap.pkl` 에 저장
 
+## 최적 전략 찾기 (search.py)
+
+신호 조합 15 × 빼는 비율 10·20·30% × 리밸런싱 2·4·8주 × 보유 버퍼 = 270가지를 앞 절반 기간으로 고르고, 상위 8개에 덧씌우기 5가지(없음·국면·변동성·국면+변동성·국면+변동성+브레이크)를 일별로 돌려 1등을 정한다. 1등은 뒤 절반(고를 때 안 본 기간)과 무작위 대조 200개로 확인하고, 앞·뒤 순위 상관이 낮으면 기본 v0를 쓰라고 적는다. 결과: `결과\<날짜>_탐색_laptop\요약.md`, `최적설정.json`.
+
 ## 파일
 
 - `config.py` 설정 · `data.py` 데이터(노트북 DB / 가짜 시장) · `signals.py` 신호 · `engine.py` 일별 모의 엔진
@@ -34,6 +38,7 @@ cd src/quant_system        # 또는 노트북의 quant\05_운용시스템
 python tests.py
 python run.py --source laptop
 python run.py --source laptop --orders v1
+python search.py --source laptop
 ```
 
 결과는 `결과\<날짜>_laptop\요약.md` 와 csv·그림. 모의 장부는 `모의장부\` (자본 1,000만 원 가정, `--apply` 를 줄 때만 체결된 걸로 반영).

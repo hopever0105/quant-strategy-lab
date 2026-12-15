@@ -64,7 +64,7 @@ def load_laptop(quant_home: Path | None = None, start: str = C.START) -> Panel:
     c.index = pd.DatetimeIndex(c.index)
     for x in (h, l, amt):
         x.index = c.index
-    reb = rebalance_dates(c.index)
+    reb = rebalance_dates(c.index, 1)          # 매주(탐색에서 2·4·8주를 다 쓰려고)
     mcap = load_mcap_mysql(q, reb, list(c.columns))
     return Panel(c, h, l, amt, mcap, source="laptop")
 
@@ -88,28 +88,46 @@ def load_mcap_mysql(q: Path, dates, codes) -> pd.DataFrame:
             return m.reindex(index=dates, columns=codes)
     con = _connect(q)
     parts = []
-    for fmt in ("%Y-%m-%d", "%Y%m%d"):           # krx_stock_daily 날짜 형식이 둘 중 하나
+
+    def chunks(fmt):
         ds = [x.strftime(fmt) for x in dates]
         for i in range(0, len(ds), 40):
             ch = ds[i:i + 40]
-            ph = ",".join(["%s"] * len(ch))
-            try:
-                a = pd.read_sql(f"SELECT BAS_DD d, ISU_CD code, MKTCAP v FROM krx_stock_daily WHERE BAS_DD IN ({ph})", con, params=ch)
-                a["p"] = 1
-                parts.append(a)
-            except Exception as e:  # 테이블이 없거나 형식이 다르면 다음 출처로
-                print("krx_stock_daily 건너뜀:", e)
-                break
-            if fmt == "%Y-%m-%d":
-                b = pd.read_sql(f"SELECT 날짜 d, 종목코드 code, 시가총액 v FROM kor_ohlcv_raw WHERE 날짜 IN ({ph})", con, params=ch)
-                b["p"] = 2
-                c = pd.read_sql(f"SELECT 날짜 d, 종목코드 code, 시가총액 v FROM kor_price_delisted WHERE 날짜 IN ({ph})", con, params=ch)
-                c["p"] = 3
-                parts += [b, c]
+            yield ch, ",".join(["%s"] * len(ch))
+
+    # 1순위 krx_stock_daily (날짜 형식이 YYYY-MM-DD 또는 YYYYMMDD 둘 중 하나)
+    for fmt in ("%Y%m%d", "%Y-%m-%d"):
+        got = []
+        try:
+            for ch, ph in chunks(fmt):
+                a = pd.read_sql(f"SELECT BAS_DD d, ISU_CD code, MKTCAP v FROM krx_stock_daily WHERE BAS_DD IN ({ph})",
+                                con, params=ch)
+                got.append(a)
+        except Exception as e:  # 테이블이 없으면 다음 출처로
+            print("krx_stock_daily 건너뜀:", e)
+            break
+        if got and sum(len(g) for g in got):
+            a = pd.concat(got)
+            a["p"] = 1
+            parts.append(a)
+            break
+    # 2·3순위 kor_ohlcv_raw, kor_price_delisted
+    for p_, tbl in ((2, "kor_ohlcv_raw"), (3, "kor_price_delisted")):
+        try:
+            for ch, ph in chunks("%Y-%m-%d"):
+                b = pd.read_sql(f"SELECT 날짜 d, 종목코드 code, 시가총액 v FROM {tbl} WHERE 날짜 IN ({ph})", con, params=ch)
+                b["p"] = p_
+                parts.append(b)
+        except Exception as e:
+            print(tbl, "건너뜀:", e)
     con.close()
     L = pd.concat(parts, ignore_index=True)
     L["d"] = pd.to_datetime(L["d"].astype(str), errors="coerce")
     L["v"] = pd.to_numeric(L["v"], errors="coerce")
+    L["code"] = L["code"].astype(str).str.strip()
+    isin = L["code"].str.len().eq(12) & L["code"].str.startswith("KR")
+    L.loc[isin, "code"] = L.loc[isin, "code"].str[3:9]          # KR7005930003 → 005930
+    L["code"] = L["code"].str.zfill(6)
     L = L.dropna(subset=["d"])
     L = L[L["v"] > 0].sort_values("p").drop_duplicates(["d", "code"])
     m = L.pivot(index="d", columns="code", values="v").reindex(dates)
@@ -168,6 +186,6 @@ def make_synthetic(n=500, start="2003-01-01", end="2026-11-30", seed=0,
     l = c * (1 - np.abs(rng.normal(0, 0.01, (T, n))))
     mc = c * shares
     amt = mc * turn * rng.lognormal(0, 0.5, (T, n)) * noise
-    reb = rebalance_dates(c.index)
+    reb = rebalance_dates(c.index, 1)
     mcap = mc.reindex(reb)
     return Panel(c, h, l, amt, mcap, source=f"synthetic(seed={seed}, vol={vol_effect}, turn={turn_effect})")

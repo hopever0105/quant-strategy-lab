@@ -22,9 +22,9 @@ from data import Panel, rebalance_dates
 class Context:
     """한 번 계산한 신호·날짜를 v0~v2 가 같이 쓴다."""
 
-    def __init__(self, p: Panel, first: str | None = None):
+    def __init__(self, p: Panel, first: str | None = None, hold_weeks: int = C.HOLD_WEEKS):
         self.p = p
-        dates = rebalance_dates(p.c.index)
+        dates = rebalance_dates(p.c.index, hold_weeks)
         first = pd.Timestamp(first or (p.c.index[0] + pd.Timedelta(days=int(365.25 * 1.6))))
         self.dates = dates[dates >= first]
         self.S = SG.compute(p, self.dates)
