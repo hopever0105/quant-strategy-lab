@@ -1,0 +1,7 @@
+from lib import *; plt.rcParams.update({"font.family": "Malgun Gothic", "axes.unicode_minus": False, "font.size": 11}); Y = pd.read_pickle(W / "Yc.pkl"); Y1 = pd.read_pickle(W / "Y.pkl"); f, ax = plt.subplots(figsize=(10, 4.8))
+for k, c, l in ((Y["기본판"], "#0b3c6f", "기본판(±0.5%p)"), (Y["보완판"], "#d08a2e", "보완판(점수 6달 평균)"), (Y["업종 중립(모름도 한 묶음)"], "#3f9c8f", "업종 중립"), (Y1["S-040 ±0.50%p"], "#9aa3ad", "비교용 효율비")): s = k.cumsum() * 100; ax.plot(s.index.to_timestamp(), s, color=c, lw=2, label=f"{l} {s.iloc[-1]:+.0f}%p")
+ax.axvline(pd.Timestamp("2015-01-01"), color="#666", lw=.9, ls="--"); ax.text(pd.Timestamp("2015-03-01"), 34, "2015년부터", fontsize=10, color="#444"); ax.axhline(0, color="#444", lw=.8); ax.set_ylabel("지수 대비 월 초과의 누적(%p)"); ax.legend(frameon=False, loc="upper left"); [ax.spines[z].set_visible(False) for z in ("top", "right")]; f.tight_layout(); f.savefig(HERE / "charts/01_누적초과.png", dpi=150)
+X = pd.read_csv("results/5_random.csv"); f, ax = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
+for a, (t, v) in zip(ax, (("전체초과", "2005년부터"), ("2015~초과", "2015년부터"))):
+    x = X[X["구분"] == "기본판"][t]; r = ev(tilt(Zm))[0][t]; a.hist(x, bins=25, color="#b9cfe6"); a.axvline(r, color="#c0504d", lw=2); a.text(r - .05, a.get_ylim()[1] * .9, f"진짜 점수 {r:+.2f}", ha="right", color="#c0504d"); a.axvline(0, color="#444", lw=.8); a.set_title(v, fontsize=12); a.set_xlabel("지수 대비 연 초과(%p, 비용 뒤)"); [a.spines[z].set_visible(False) for z in ("top", "right")]
+ax[0].set_ylabel("무작위 점수 200번 중 횟수"); f.tight_layout(); f.savefig(HERE / "charts/02_무작위비교.png", dpi=150)

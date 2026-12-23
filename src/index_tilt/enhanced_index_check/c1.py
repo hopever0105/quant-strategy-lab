@@ -1,0 +1,3 @@
+from base import *; print(D["C"].shape, len(me), "고친 가격", D["fixC"] is not None); w = weights(comp(["37", "51", "57"])); a, x = ev(w, "독립 재계산"); m = index(); print("지수", round(((1 + m).prod() ** (12 / len(m)) - 1) * 100, 2)); show([a], "1_recalc.csv")
+O = pd.read_pickle(ST / "enhanced_index/work/Y.pkl")["모형 평균 ±0.50%p"]; print("앞 과제", np.round(nw(O), 3), "월 차이 상관", round(x.corr(O), 6), "최대 월 차이 %p", round((x - O).abs().max() * 100, 4)); pd.to_pickle(dict(w=w, x=x), W / "c1.pkl")
+d = pd.read_pickle(ST / "enhanced_index/work/S_KR.pkl"); u = d["U"] & (d["RK"] <= 200); n = [len(set(d["col"][u[i]]) ^ set(top[t].index)) for i, t in enumerate(d["me"]) if t in top]; print("대상 200 어긋난 종목 수(달 합)", sum(n), "달", len(n))

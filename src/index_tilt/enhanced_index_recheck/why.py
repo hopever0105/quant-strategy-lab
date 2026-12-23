@@ -1,0 +1,9 @@
+from core import *; MY = Path(W).parent
+X = DB.sql("select 기준일 d, ETF코드 e, 구성코드 c, 비중 w, 평가금액 v from kor_etf_pdf where ETF코드 in ('102110','069500')"); X["d"] = pd.to_datetime(X["d"]); X["w"] = X["w"].astype(float); X["c"] = X["c"].astype(str).str.strip(); X = X[X.c.str.fullmatch(r"\d{5}[0-9A-Z]") & (X.w > 0)]
+q = X.groupby(["e", "d"]).agg(n=("c", "nunique"), s=("w", "sum")).reset_index(); print(q.groupby("e").agg(부터=("d", "min"), 까지=("d", "max"), 횟수=("d", "count"), 종목중앙=("n", "median"), 최소종목=("n", "min"), 합중앙=("s", "median")).to_string()); print(q[q.e == "102110"].iloc[::12].to_string())
+S = pd.read_pickle(ST / "enhanced_index/work/S_KR.pkl"); col = np.array(S["col"]); u = S["U"] & (S["RK"] <= 200); cp = {d.to_period("M"): pd.Series(np.asarray(S["CAP"])[i][u[i]], col[u[i]]) for i, d in enumerate(S["me"])}; O = []
+for (e, d), g in X.groupby(["e", "d"]):
+    m = d.to_period("M")
+    if m not in cp or g.c.nunique() < 180 or d < (m.to_timestamp("M") - pd.Timedelta(days=7)).normalize(): continue
+    a = cp[m] / cp[m].sum() * 100; b = g.drop_duplicates("c").set_index("c")["w"]; b = b / b.sum() * 100; f = lambda x, k: float(x.reindex(k).fillna(0).sum()); O.append(dict(ETF=e, 달=str(m), 우리_삼성전자=f(a, ["005930"]), 실제_삼성전자=f(b, ["005930"]), 우리_하이닉스=f(a, ["000660"]), 실제_하이닉스=f(b, ["000660"]), 실제에없는비중=float(a[~a.index.isin(b.index)].sum()), 겹치는비중=float(pd.concat([a, b], axis=1).fillna(0).min(axis=1).sum()), 덜담은큰것=", ".join(f"{k} {v:+.1f}" for k, v in (a.sub(b, fill_value=0)).sort_values(key=abs, ascending=False).head(6).items())))
+O = pd.DataFrame(O); O.to_csv(MY / "results/4_실제구성_비교.csv", index=False, encoding="utf-8-sig"); pd.to_pickle(X, W / "etf.pkl"); print(len(O), O.groupby("ETF").달.agg(["min", "max", "count"]).to_string()); o = O[O.ETF == "102110"]; print(o[o.달.str.endswith(("-06", "-12"))].round(1).to_string()); print(O.tail(4).round(1).to_string()); print(o.assign(y=o.달.str[:4]).groupby("y").mean(numeric_only=True).round(1).to_string())
