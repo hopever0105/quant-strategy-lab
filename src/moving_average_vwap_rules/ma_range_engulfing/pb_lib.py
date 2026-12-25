@@ -20,8 +20,8 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-STRAT = HERE.parent
-sys.path.insert(0, str(STRAT / "macd_variants"))
+STRAT = HERE.parents[1]
+sys.path.insert(0, str(STRAT / "oscillator_rules/macd_variants"))
 import me_lib as ME  # noqa: E402
 
 CR, K, R2, BU = ME.CR, ME.K, ME.R2, ME.BU
@@ -95,6 +95,8 @@ def touch_queue(stage):
     import re
     from datetime import datetime
     q = STRAT.parent / "이틀_일괄실행_대기열.md"
+    if not q.exists():
+        return
     s = q.read_text(encoding="utf-8")
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     lines = s.split("\n")

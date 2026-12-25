@@ -13,6 +13,7 @@
 결과(사후, 특징 아님): 분기 중 수익률(t0→t1), t1·tf 이후 3·6·12개월 수익률과 SPY 초과
 결과 파일: results/panel.pkl
 """
+import os
 import json
 import sys
 import time
@@ -28,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from fundamentals import Company, snapshot, valuation  # noqa: E402
 
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 C = QUANT / "cache" / "druck13f"
 PX = C / "px"
 SUBS = C / "subs"

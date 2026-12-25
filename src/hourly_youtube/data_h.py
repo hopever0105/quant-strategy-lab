@@ -7,6 +7,7 @@
 - 같은 종목 집합: 시봉이 있는 종목만 일봉에서도 쓴다(일봉·시봉 비교를 같은 조건으로)
 - 시봉 가격 단절(분할 등 야후 미보정)은 일봉 수정주가 비율로 맞춘다: 날짜별 (일봉 수정종가 ÷ 시봉 마지막 종가)를 그날 시봉 전체에 곱함.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 JOB = next((p for p in [Path.cwd(), *Path.cwd().parents, *HERE.parents] if (p / "quant" / "ohlc_panel.py").exists()),
-           Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업"))
+           Path(os.environ.get("QUANT_HOME", "quant")).parent)
 QUANT = JOB / "quant"
 sys.path.insert(0, str(QUANT))
 import ohlc_panel  # noqa: E402

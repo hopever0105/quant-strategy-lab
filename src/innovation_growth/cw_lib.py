@@ -33,6 +33,8 @@ INNOV = ("IT", "헬스케어", "커뮤니케이션")
 
 def touch_queue(stage):
     q = STRAT.parent / "run_queue.md"
+    if not q.exists():
+        return
     s = q.read_text(encoding="utf-8")
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     lines = s.split("\n")

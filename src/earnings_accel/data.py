@@ -8,6 +8,7 @@
       시세: cache/druck13f/px (야후 수정종가), 구성종목: sp500_ticker_start_end.csv (빠진 종목 포함)
 결과(data/): kr_q.pkl, kr_px.pkl(일별 종가), kr_mcap.pkl(월말), us_q.pkl, us_px.pkl, us_member.pkl
 """
+import os
 import gzip
 import io
 import sys
@@ -19,7 +20,7 @@ import pymysql
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 CA = QUANT / "cache"
 D13 = CA / "druck13f"
 DATA = HERE / "data"

@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import bb_lib as B
 import bb_lib_fix as F
 import pathlib
-B.OUT = pathlib.Path(r'C:/Users/arlo0/AppData/Local/Temp/claude/s/390963482180/scratchpad/out'); B.OUT.mkdir(exist_ok=True)
+B.OUT = pathlib.Path(__file__).resolve().parent / 'out'; B.OUT.mkdir(exist_ok=True)
 
 plt.rcParams["font.family"] = "Malgun Gothic"
 plt.rcParams["axes.unicode_minus"] = False

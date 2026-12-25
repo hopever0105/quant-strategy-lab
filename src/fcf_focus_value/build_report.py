@@ -2,6 +2,7 @@
 """B-20 그린버그(2-20, 잉여현금흐름 집중 가치) 보고서. 숫자는 결과기록.md 와 results/ 에서만. 추가 점검 step4_*, 그림 v2_charts.py.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -385,6 +386,6 @@ P("druckenmiller_13f 폴더에서 panel_mcap_fix.py 로 시가총액을 고친 �
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\project\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

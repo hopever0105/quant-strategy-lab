@@ -88,7 +88,7 @@ def check_panel():
                   f"FCF 수익률 {so.at[k, 'fcf_yield']:.1%} → {sq.at[k, 'fcf_yield']:.1%}")
 
 
-MODS = {"munger": ("munger_quality", "mg_lib"), "ackman": ("ackman_13f", "ack_lib"), "cathie": ("cathie_wood", "cw_lib")}
+MODS = {"munger": ("munger_quality", "mg_lib"), "ackman": ("ackman_13f", "ack_lib"), "cathie": ("innovation_growth", "cw_lib")}
 SKIP_COPY = ("us_panel", "sp_panel", "ret", "_peek", "us_G", "us_books")
 
 

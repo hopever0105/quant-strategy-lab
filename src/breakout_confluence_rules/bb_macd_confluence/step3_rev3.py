@@ -38,7 +38,7 @@ def _load(name, path):
 
 
 S0 = _load("tc_step0", HERE / "step0_base.py")
-ME3 = _load("me_step3", M.STRAT / "macd_elder" / "step3_rev3.py")     # liq_rank
+ME3 = _load("me_step3", M.STRAT / "oscillator_rules/macd_variants" / "step3_rev3.py")     # liq_rank
 OUT, GRID, LC, FIN, YR, RC = [], [], [], [], [], []
 BASE = S0.BASE
 

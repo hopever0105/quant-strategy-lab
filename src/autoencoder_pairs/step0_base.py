@@ -64,8 +64,8 @@ P("\n== 원본 4-2 재현 (DB kor_price, 신호 종가 체결) ==")
 Dd = A.load_data("db")
 lat_db = {F: A.load_lat("db", F, 42, "aeorig")["lat"] for F in FORMS}
 res_db, tr_db, pl_db = A.run(Dd, lat_db, forms=FORMS, grid=GRID)
-orig_rule = pd.read_csv(r"C:\project\2_포트폴리오\07_공부\딥러닝\결과\추가4-2_페어_업종_공적분_파라미터_재무\규칙비교.csv", index_col=0)
-orig_grid = pd.read_csv(r"C:\project\2_포트폴리오\07_공부\딥러닝\결과\추가4-2_페어_업종_공적분_파라미터_재무\격자.csv", index_col=0)
+orig_rule = pd.read_csv(os.path.join(os.environ.get("DL_RESULTS_HOME", "dl_results"), "추가4-2_페어_업종_공적분_파라미터_재무", "규칙비교.csv"), index_col=0)
+orig_grid = pd.read_csv(os.path.join(os.environ.get("DL_RESULTS_HOME", "dl_results"), "추가4-2_페어_업종_공적분_파라미터_재무", "격자.csv"), index_col=0)
 rows = []
 for k, r in res_db.items():
     lab = A.label(k)

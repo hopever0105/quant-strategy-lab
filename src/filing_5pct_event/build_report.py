@@ -3,6 +3,7 @@
 숫자는 결과기록.md 와 results_fix/(상장폐지 회사를 포함해 다시 돌린 결과)에서만 가져온다. 추가 점검 step5_checks.py·step6_us_checks.py, 그림 v2_charts.py.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -447,6 +448,6 @@ P("python gw_data.py dart, python gw_data.py sec 로 공시 목록을 받고, ba
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\project\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

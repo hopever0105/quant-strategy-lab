@@ -12,6 +12,7 @@
 비용: 편도 0.25%. 기간: 2015Q2~ (매출 성장 계산 가능 시점), 구간 2015~2020 / 2021~2026
 결과: results/ideas/idea4_kr*.csv, charts/idea4_kr.png
 """
+import os
 import sys
 from pathlib import Path
 
@@ -29,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from engine import simulate, perf  # noqa: E402
 
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 CA = QUANT / "cache"
 OUT = HERE / "results" / "ideas"
 OUT.mkdir(parents=True, exist_ok=True)

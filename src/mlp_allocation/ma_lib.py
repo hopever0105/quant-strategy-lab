@@ -25,8 +25,8 @@ WORK = os.path.join(BASE, "work")
 for _d in (RES, CH, WORK):
     os.makedirs(_d, exist_ok=True)
 
-ENV_PATH = r"C:\project\2_포트폴리오\quant\.env"
-OLD13 = r"C:\project\2_포트폴리오\07_공부\딥러닝\결과\추가1-3_앙상블_2005년부터"
+ENV_PATH = os.path.join(os.environ.get("QUANT_HOME", "quant"), ".env")
+OLD13 = os.path.join(os.environ.get("DL_RESULTS_HOME", "dl_results"), "추가1-3_앙상블_2005년부터")
 
 ASSETS = ["SPY", "IEV", "EWJ", "EEM", "TLT", "IEF", "IYR", "RWX", "GLD", "DBC"]
 MACRO = {"DGS10": "미국채10년", "T10Y2Y": "장단기금리차", "BAA10Y": "신용가산금리", "VIXCLS": "VIX", "DTWEXBGS": "달러지수"}

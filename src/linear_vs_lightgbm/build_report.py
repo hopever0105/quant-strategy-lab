@@ -2,6 +2,7 @@
 """B-33 선형회귀 vs LightGBM 보고서. 숫자는 results/ 와 결과기록에서만. 추가 점검 checks.py, 그림 v2_charts.py.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -338,6 +339,6 @@ P("linear_vs_lightgbm 폴더에서 step0_check.py부터 step7_extra.py까지 차
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\project\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

@@ -11,6 +11,7 @@
   보유 2분기, 비용 0.1%
   확인: 드러켄밀러 확신 매수가 '뜨는 테마' 언급 종목이었던 비율 vs S&P500 평균
 """
+import os
 import json
 import sys
 import time
@@ -23,7 +24,7 @@ import requests
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 EF = QUANT / "cache" / "druck13f" / "efts"
 EF.mkdir(parents=True, exist_ok=True)
 LOG = QUANT / "logs" / "druck13f.log"

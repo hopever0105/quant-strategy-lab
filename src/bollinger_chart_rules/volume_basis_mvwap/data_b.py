@@ -8,6 +8,7 @@
   15:30 종가 봉은 가격이 하나라 B2에서는 반반.
 반환: dict(B1=날짜×종목 매수 비율, B2=같은 형태, check=검사 숫자)
 """
+import os
 import sys
 from pathlib import Path
 
@@ -15,8 +16,8 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-STRAT = HERE.parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\2_포트폴리오\quant")
+STRAT = HERE.parents[1]
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 CACHE = QUANT / "cache" / "volume_basis_mvwap"
 CACHE.mkdir(parents=True, exist_ok=True)
 

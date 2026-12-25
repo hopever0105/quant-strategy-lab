@@ -6,6 +6,7 @@
 - 1~3회차 표는 결과기록 ⑤ 표 숫자 그대로.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -478,6 +479,6 @@ B("WorldQuant BRAIN 탐색 후보(제출 안 함, 미국 결과가 약해 통과
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

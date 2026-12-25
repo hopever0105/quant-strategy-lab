@@ -5,6 +5,7 @@
 그림: 누적 수익은 v2_charts.py 가 새로 그린 v2_1_cum_*.png(로그 축 눈금 글자 고침), 나머지는 두 폴더 charts/ 원래 그림.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -468,6 +469,6 @@ P("다시 돌리기: 두 매매법 폴더에서 각각 step0_base.py → step1_r
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

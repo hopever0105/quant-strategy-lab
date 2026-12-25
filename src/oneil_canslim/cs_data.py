@@ -20,6 +20,7 @@
   사용 가능일 = 그 기간 값이 처음 제출된 날 + 1일. 연간 = 1년 값, 사용 가능일 = 처음 제출일 + 1일.
   자본: StockholdersEquity (회계연도 말, 10-K).
 """
+import os
 import sys
 import warnings
 from pathlib import Path
@@ -29,7 +30,7 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
-JOB = Path(r"C:\project")
+JOB = Path(os.environ.get("QUANT_HOME", "quant")).parent
 QUANT = JOB / "quant"
 WORK = HERE / "work"
 WORK.mkdir(exist_ok=True)

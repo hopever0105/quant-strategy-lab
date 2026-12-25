@@ -4,6 +4,7 @@
 - 지수 연수익·이긴 해 수는 results/4_최종_연도별.csv 의 연도별 수익에서 계산한다(새 백테스트 아님).
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -561,6 +562,6 @@ B("WorldQuant BRAIN 탐색 후보(제출 안 함): 미국은 저변동 그 자�
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

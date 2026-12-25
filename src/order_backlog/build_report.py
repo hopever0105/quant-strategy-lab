@@ -2,6 +2,7 @@
 """수주잔고 전략 — 5) 보고서: results/ → 보고서_초안.docx (+pdf).
 실행: python build_report.py [최종]  ('최종'이면 수주잔고_전략_보고서.docx)
 숫자는 모두 results/ 와 ../druckenmiller_13f/results/backlog/ 의 csv에서 읽는다(손으로 적은 숫자 없음)."""
+import os
 import sys
 from pathlib import Path
 
@@ -266,7 +267,7 @@ bullet("다음 단계: 한국은 종목 수를 늘리기 위해 코스닥 수주
 doc.save(OUT)
 print(OUT)
 try:
-    sys.path.insert(0, r"C:\Users\arlo0\OneDrive\바탕 화면\취업\jobapp")
+    sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
     from jobkit.common import to_pdf
     print(to_pdf(OUT))
 except Exception as e:  # noqa

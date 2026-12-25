@@ -17,7 +17,7 @@ import pandas as pd  # noqa: E402
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 ST = HERE.parent
-MEF = ST / "macd_variants"
+MEF = ST / "oscillator_rules/macd_variants"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(MEF))
 import cr_lib as R  # noqa: E402

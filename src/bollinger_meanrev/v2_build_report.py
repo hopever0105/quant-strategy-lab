@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """보고서 생성 v2(R-1 비용 고침 반영): python v2_build_report.py [초안|최종] → 보고서_<이름>.docx + pdf"""
+import os
 import sys
 from pathlib import Path
 
@@ -17,8 +18,7 @@ CH = HERE / "charts"
 KIND = sys.argv[1] if len(sys.argv) > 1 else "초안"
 OUT = HERE / f"보고서_{KIND}.docx"
 NAVY = "1F3864"
-JOB = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\1_취업")
-sys.path.insert(0, str(JOB / "jobapp"))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 
 
 def rd(f, **k):

@@ -14,6 +14,7 @@
 - 거리: √(0.5 × (1 − 상관)). 계층 군집(scipy linkage, 기본 평균 연결) → fcluster(maxclust=K).
 - HRP(López de Prado 2016): 거리로 단일 연결 군집 → 잎 순서(준대각화) → 둘로 나누며 각 쪽 '역분산 가중 묶음의 분산' 역수 비율로 몫.
 """
+import os
 import sys
 import time
 from pathlib import Path
@@ -36,7 +37,7 @@ CHART = HERE / "charts"
 CHART.mkdir(exist_ok=True)
 WORK = HERE / "work"
 WORK.mkdir(exist_ok=True)
-JOB = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업")
+JOB = Path(os.environ.get("QUANT_HOME", "quant")).parent
 
 
 def p(s):

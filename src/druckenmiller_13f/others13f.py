@@ -7,6 +7,7 @@
 2단계 build: 펀드·분기별 보유 → 신규 매수(직전 분기에 없던 CUSIP) → 분기별 '새로 산 펀드 수'
             2곳 이상 겹친 CUSIP만 OpenFIGI로 티커 → results/others/overlap.csv  — python others13f.py build
 """
+import os
 import json
 import sys
 import time
@@ -22,7 +23,7 @@ sys.path.insert(0, str(HERE))
 from sec13f import parse_xml_table, parse_txt_table, strip_ns  # noqa: E402
 from map_ids import figi_map  # noqa: E402
 
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 RAW = QUANT / "cache" / "druck13f" / "raw_others"
 LOG = QUANT / "logs" / "druck13f.log"
 OUT = HERE / "results" / "others"

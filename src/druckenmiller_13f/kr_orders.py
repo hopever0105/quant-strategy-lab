@@ -7,6 +7,7 @@
 진행: quant/logs/druck13f.log 에만. DART 요청 한도(020)면 즉시 중지.
 실행: python kr_orders.py fetch
 """
+import os
 import io
 import json
 import re
@@ -20,7 +21,7 @@ import pandas as pd
 import requests
 
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 JOB = QUANT.parent
 OUT = QUANT / "cache" / "druck13f" / "kr_orders2"
 OUT.mkdir(parents=True, exist_ok=True)

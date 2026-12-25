@@ -9,6 +9,7 @@
 - 재무상태(시점 값): t0 이전 공시된 가장 최근 값.
 - 통화: 비율(성장률·이익률·ROE·부채비율)은 통화와 무관하게 계산. 시가총액 기반 지표는 USD일 때만.
 """
+import os
 import gzip
 import io
 from pathlib import Path
@@ -16,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 FS = QUANT / "cache" / "druck13f" / "fs"
 
 REV = ["us-gaap:Revenues", "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",

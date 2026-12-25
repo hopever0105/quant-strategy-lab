@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 HERE = __import__("pathlib").Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "lstm_regime"))
+sys.path.insert(0, str(HERE.parents[1] / "deep_learning_five/lstm_regime"))
 import rg_lib as G  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")

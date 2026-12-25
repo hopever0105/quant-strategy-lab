@@ -7,6 +7,7 @@
 - 확대/축소 기준: 주식 수 ±10% (보정 후). 13F는 분기말 스냅샷이라 분기 중 사고판 것은 보이지 않음.
 결과: results/positions.csv(분기×종목 보유), results/trades.csv(분기×종목 변화), results/splits.csv
 """
+import os
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ import pandas as pd
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 PX = QUANT / "cache" / "druck13f" / "px"
 OUT = HERE / "results"
 RATIOS = np.array([2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 8, 1 / 10, 1 / 15, 1 / 20, 1.5, 2 / 3])

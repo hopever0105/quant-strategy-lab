@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """보고서 생성: results/·charts/ → 보고서_초안.docx + 보고서_초안.pdf"""
+import os
 import sys
 from pathlib import Path
 
@@ -16,8 +17,7 @@ RES = HERE / "results"
 CH = HERE / "charts"
 OUT = HERE / "보고서_초안.docx"
 NAVY = "1F3864"
-JOB = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업")
-sys.path.insert(0, str(JOB / "jobapp"))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 
 
 def rd(f, **k):

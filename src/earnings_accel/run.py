@@ -2,6 +2,7 @@
 """이익 가속도 전략 — 4) 실행: 본 검증 + 반박 3가지 + 데이터 검사. 결과는 results/ 에 저장.
 순서: python data.py → python signals.py → python run.py → python events.py → python build_report.py
 """
+import os
 import json
 import sys
 from pathlib import Path
@@ -105,7 +106,7 @@ def factor_reg(M, mk, s):
     """롱숏 월수익 요인 회귀. 미국: FF 6요인. 한국: 같은 유니버스에서 만든 시장·규모·이익수익률·모멘텀."""
     m = monthly(s)
     if mk == "us":
-        f = pd.read_pickle(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant\cache\druck13f\ff6_daily.pkl"))
+        f = pd.read_pickle((Path(os.environ.get("QUANT_HOME", "quant")) / "cache" / "druck13f" / "ff6_daily.pkl"))
         F = (1 + f[["Mkt-RF", "SMB", "HML", "MOM", "RMW", "CMA"]]).resample("ME").prod() - 1
     else:
         F = {}
@@ -182,7 +183,7 @@ def robust(mk, M0):
     if mk == "us":
         Ms.panel["cyc_t"] = np.where(Ms.panel["sector"].isin(US_CYC_SECTORS), CYC, STB)
     else:
-        L = pd.read_csv(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant\cache\larry\listing_info_v4.csv"), dtype=str).drop_duplicates("code").set_index("code")
+        L = pd.read_csv((Path(os.environ.get("QUANT_HOME", "quant")) / "cache" / "larry" / "listing_info_v4.csv"), dtype=str).drop_duplicates("code").set_index("code")
         sec = Ms.panel["code"].map(L["sector"])
         Ms.panel["cyc_t"] = np.where(sec.isin(KR_CYC_SECTORS), CYC, np.where(sec.notna() & (sec != "없음"), STB, 0))
     add("업종표로 경기순환주 정의", Ms)

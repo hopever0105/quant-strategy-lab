@@ -6,6 +6,7 @@
 - CIK마다 SEC submissions JSON → SIC 코드, 티커, 거래소 (cache/druck13f/subs/).
 결과: results/securities.csv
 """
+import os
 import json
 import re
 import sys
@@ -17,7 +18,7 @@ import requests
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 C = QUANT / "cache" / "druck13f"
 SUBS = C / "subs"
 SUBS.mkdir(parents=True, exist_ok=True)

@@ -28,7 +28,7 @@ import pandas as pd
 warnings.filterwarnings("ignore")
 
 HERE = Path(__file__).resolve().parent
-JOB = next((p for p in HERE.parents if (p / "quant" / "krx_guard.py").exists()), HERE.parents[1])  # 저장소에서는 상위 폴더 기준   # 취업 폴더
+JOB = next((p for p in HERE.parents if (p / "quant" / "krx_guard.py").exists()), HERE.parents[1])  # 저장소에서는 상위 폴더 기준
 QUANT = JOB / "quant"
 CACHE = QUANT / "cache" / "larry"
 CACHE.mkdir(parents=True, exist_ok=True)

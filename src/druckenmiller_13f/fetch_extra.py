@@ -9,6 +9,7 @@ kr   : OpenDART 전체 재무제표(fnlttSinglAcntAll, 사업보고서)에서 �
 fred : 유동성 점수용 FRED 시리즈 → cache/druck13f/fred/<id>.csv
 실행: python fetch_extra.py us | kr | fred
 """
+import os
 import gzip
 import io
 import json
@@ -21,7 +22,7 @@ import pandas as pd
 import requests
 
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 JOB = QUANT.parent
 C = QUANT / "cache" / "druck13f"
 LOG = QUANT / "logs" / "druck13f.log"

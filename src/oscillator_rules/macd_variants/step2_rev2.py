@@ -31,7 +31,7 @@ def _load(name, path):
 
 
 S0 = _load("me_step0", HERE / "step0_base.py")
-CR2 = _load("cr_step2", M.STRAT / "rsi_trend_range" / "step2_rev2.py")   # freg·facs·randvol, KF(kr/us_factors), BS1
+CR2 = _load("cr_step2", M.STRAT / "oscillator_rules/rsi_trend_range" / "step2_rev2.py")   # freg·facs·randvol, KF(kr/us_factors), BS1
 CR2.M = M
 KF = CR2.KF
 OUT = []

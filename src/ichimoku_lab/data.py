@@ -7,6 +7,7 @@
 - 거시: VIX, 장단기 금리차, BAA 스프레드, 금융여건지수(NFCI), 삼의 법칙, 달러인덱스.
 - 결과는 quant/cache/ichimoku_lab.pkl 에 저장(같은 입력이면 같은 결과).
 """
+import os
 import sys
 from pathlib import Path
 
@@ -14,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 sys.path.insert(0, str(QUANT / "backfill"))
 from bf_common import connect  # noqa: E402
 

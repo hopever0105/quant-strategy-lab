@@ -8,13 +8,14 @@ python stocks.py → results/stk_*.csv
 - 4주마다(겹치지 않게) 순위 → 다음 4주 수익. 상장폐지되면 마지막 가격까지의 수익(이후 현금 0)
 - 질문: 일목 특징이 '200일선(40주선) 대비 위치'(이미 살아남은 신호, 장부 3번)를 넣고도 추가 설명력이 있는가
 """
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 sys.path.insert(0, str(QUANT))
 import ohlc_panel  # noqa: E402
 

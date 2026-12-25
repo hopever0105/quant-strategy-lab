@@ -2,6 +2,7 @@
 """보고서 생성: results/ → 보고서_초안.docx (+pdf)
 실행: python build_report.py [최종]   ('최종'이면 쿨라마기_EMA돌파_검증_보고서.docx)
 숫자는 모두 results/ 의 csv·json 에서 읽는다(손으로 적은 숫자 없음)."""
+import os
 import json
 import sys
 from pathlib import Path
@@ -303,7 +304,7 @@ print(OUT)
 try:
     sys.path.insert(0, str(next(p for p in HERE.parents if (p / "jobapp").exists()) / "jobapp"))
 except StopIteration:
-    sys.path.insert(0, r"C:\Users\arlo0\OneDrive\바탕 화면\취업\jobapp")
+    sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 try:
     from jobkit.common import to_pdf
     print(to_pdf(OUT))

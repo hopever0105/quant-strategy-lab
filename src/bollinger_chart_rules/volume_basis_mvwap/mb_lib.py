@@ -31,8 +31,8 @@ import pandas as pd
 from numba import njit
 
 HERE = Path(__file__).resolve().parent
-STRAT = HERE.parent
-sys.path.insert(0, str(STRAT / "band_upgrade"))
+STRAT = HERE.parents[1]
+sys.path.insert(0, str(STRAT / "bollinger_chart_rules/band_upgrade"))
 import bu_lib as BU  # noqa: E402
 
 K, R2 = BU.K, BU.R2

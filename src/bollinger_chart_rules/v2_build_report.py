@@ -4,6 +4,7 @@
 그림은 세 폴더 charts/v2_*.png(내부 이름·고안자 이름 없는 새 그림).
 실행: python v2_build_report.py 초안   /   python v2_build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -17,9 +18,9 @@ from docx.shared import Cm, Pt, RGBColor
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 ST = HERE.parent
-KL = ST / "double_bollinger_rsi"
-BU = ST / "band_upgrade"
-MB = ST / "volume_basis_mvwap"
+KL = ST / "bollinger_chart_rules/double_bollinger_rsi"
+BU = ST / "bollinger_chart_rules/band_upgrade"
+MB = ST / "bollinger_chart_rules/volume_basis_mvwap"
 MODE = sys.argv[1] if len(sys.argv) > 1 else "초안"
 OUT = HERE / ("보고서_최종.docx" if MODE == "최종" else "보고서_초안.docx")
 NAVY = "1F3864"
@@ -434,6 +435,6 @@ P("코드·결과 파일: strategies/double_bollinger_rsi, strategies/band_upgra
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

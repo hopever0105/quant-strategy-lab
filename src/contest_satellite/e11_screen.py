@@ -17,7 +17,7 @@ from scipy.spatial.distance import squareform
 from scipy.stats import norm
 
 H = Path(__file__).resolve().parent
-ROOT = H.parents[4]                     # 송호빈
+ROOT = H.parents[4]
 Q = ROOT / "2_포트폴리오" / "quant"
 ST = ROOT / "2_포트폴리오" / "01_퀀트전략" / "strategies"
 sys.path.insert(0, str(Q))

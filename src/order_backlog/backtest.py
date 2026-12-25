@@ -5,6 +5,7 @@
 시세가 없거나 끊긴 종목은 그 기간 벤치마크(SPY·코스피)로 대체(대체 비중 기록).
 공매도 버전: 상위 묶음 수익 − 하위 묶음 수익 − 대차 비용(연 0.5%).
 """
+import os
 import sys
 from pathlib import Path
 
@@ -18,7 +19,7 @@ sys.path.insert(0, str(DR))
 from engine import simulate  # noqa: E402
 from features import load_px  # noqa: E402
 
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 BAD_US = {"PARA"}  # 합병 후 티커 재사용으로 야후 시세가 깨짐(2024년 1주 16,600달러 등) → 제외
 COST = {"us": 0.001, "kr": 0.0025}
 BORROW = 0.005

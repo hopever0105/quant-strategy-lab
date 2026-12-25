@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """코스피 선행 지표 — 보고서: results/ → 보고서_초안.docx (+pdf). 실행: python build_report.py [최종]
 숫자는 results/ 의 csv·json 에서 읽는다(손으로 적은 숫자는 영상 차트 설명뿐)."""
+import os
 import json
 import sys
 from pathlib import Path
@@ -363,7 +364,7 @@ bullet("다음 단계: 코스피보다 빠른 자료로 같은 질문을 다시 
 doc.save(OUT)
 print(OUT)
 try:
-    sys.path.insert(0, r"C:\Users\arlo0\OneDrive\바탕 화면\취업\jobapp")
+    sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
     from jobkit.common import to_pdf
     print(to_pdf(OUT))
 except Exception as e:  # noqa

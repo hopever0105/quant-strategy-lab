@@ -6,6 +6,7 @@
 시세: 한국 quant/ohlc_panel.load()(dual_momentum/data.load_kr 경유, 수정주가 단절 보정), 월말 시가총액 dual_momentum/work/mcap_kr.pkl.
       미국 dual_momentum/work/us.pkl(us_price, 현재 살아 있는 종목 위주 → 생존편향).
 """
+import os
 import glob
 import gzip
 import json
@@ -21,7 +22,7 @@ import statsmodels.api as sm
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 STRAT = HERE.parent
-QUANT = Path(r"C:\project\2_포트폴리오\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 sys.path.insert(0, str(STRAT / "dual_momentum"))
 sys.path.insert(0, str(QUANT))
 CACHE = QUANT / "cache" / "filing_5pct_event"
@@ -48,6 +49,8 @@ plt.rcParams["axes.unicode_minus"] = False
 # ------------------------------------------------------------------ 진행 기록(규칙 8)
 def touch_queue(stage):
     q = STRAT.parent / "run_queue.md"
+    if not q.exists():
+        return
     s = q.read_text(encoding="utf-8")
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     lines = s.split("\n")

@@ -22,8 +22,8 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-STRAT = HERE.parent
-sys.path.insert(0, str(STRAT / "lstm_rank"))
+STRAT = HERE.parents[1]
+sys.path.insert(0, str(STRAT / "deep_learning_five/lstm_rank"))
 import ls_lib as LS  # noqa: E402
 
 C, EC, CB, E, M = LS.C, LS.EC, LS.CB, LS.E, LS.M

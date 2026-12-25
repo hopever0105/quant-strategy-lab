@@ -8,6 +8,7 @@
 (다) 한국: oneil_canslim/cs_lib(quant/ohlc_panel.load(), 시총 상위 500, 월말 엔진) — kr_* 함수.
 성과지표·요인 알파: druckenmiller_13f/rule_bt.metrics·ff_factors·alpha 재사용(원본 수정 없음).
 """
+import os
 import re
 import sys as _sys
 _sys.stdout.reconfigure(encoding="utf-8")
@@ -23,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 STRAT = HERE.parent
 DR = STRAT / "druckenmiller_13f"
 sys.path.insert(0, str(DR))
-QUANT = Path(r"C:\project\2_포트폴리오\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 PX_DIRS = [QUANT / "cache" / "druck13f" / "px", QUANT / "cache" / "ackman13f" / "px"]
 RES = HERE / "results"
 CH = HERE / "charts"
@@ -45,6 +46,8 @@ plt.rcParams["axes.unicode_minus"] = False
 # ------------------------------------------------------------------ 진행 기록(규칙 8)
 def touch_queue(stage):
     q = STRAT.parent / "run_queue.md"
+    if not q.exists():
+        return
     s = q.read_text(encoding="utf-8")
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     lines = s.split("\n")

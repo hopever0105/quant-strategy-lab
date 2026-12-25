@@ -14,6 +14,7 @@
 비용: 편도 0.1% × 매매 금액
 결과: results/rule/*.csv, charts/rule_*.png
 """
+import os
 import io
 import itertools
 import sys
@@ -36,7 +37,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from features import load_px  # noqa: E402
 
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 C = QUANT / "cache" / "druck13f"
 OUT = HERE / "results" / "rule"
 OUT.mkdir(parents=True, exist_ok=True)

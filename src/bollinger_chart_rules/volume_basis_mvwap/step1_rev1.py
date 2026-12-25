@@ -29,7 +29,7 @@ def _load(name, path):
 
 
 S0 = _load("mb_step0", HERE / "step0_base.py")
-BS1 = _load("bu_step1", M.STRAT / "band_upgrade" / "step1_rev1.py")
+BS1 = _load("bu_step1", M.STRAT / "bollinger_chart_rules/band_upgrade" / "step1_rev1.py")
 OUT = []
 
 

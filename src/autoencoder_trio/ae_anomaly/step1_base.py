@@ -13,8 +13,8 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 HERE = __import__("pathlib").Path(__file__).resolve().parent
-STRAT = HERE.parent
-sys.path.insert(0, str(STRAT / "lstm_regime"))
+STRAT = HERE.parents[1]
+sys.path.insert(0, str(STRAT / "deep_learning_five/lstm_regime"))
 import rg_lib as G  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -49,7 +49,7 @@ for name in ["KR", "US"]:
                 "통과": abs(met["연수익(CAGR)"] - cagr(ret)) < 5e-4})
     CHK.append({"시장": name, "점검": "1,000만 원 거래 비용(원)", "이번": round(1e7 * G.COST), "기준": 5000, "통과": round(1e7 * G.COST) == 5000})
     # --- 이상 지수
-    e = pd.read_pickle(STRAT / "ae_residual" / "work" / f"pred_ae_err_{name}.pkl")
+    e = pd.read_pickle(STRAT / "autoencoder_trio/ae_residual" / "work" / f"pred_ae_err_{name}.pkl")
     e["err"] = -e["p"]
     meta = pd.read_pickle(G.C.WORK / f"meta_{name}_20.pkl")[["d", "code", "vol20"]]
     e = e.merge(meta, on=["d", "code"], how="left")

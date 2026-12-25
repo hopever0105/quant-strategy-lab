@@ -25,7 +25,7 @@ for _d in (RES, CH, WORK):
 sys.path.insert(0, os.path.join(os.path.dirname(BASE), "mlp_allocation"))
 import ma_lib as M  # noqa: E402
 
-OLD22 = r"C:\project\2_포트폴리오\07_공부\딥러닝\결과\추가2-2_CNN_급락위험_200일선결합"
+OLD22 = os.path.join(os.environ.get("DL_RESULTS_HOME", "dl_results"), "추가2-2_CNN_급락위험_200일선결합")
 ASSETS = M.ASSETS
 LOOKBACK = 20
 SEED = 42

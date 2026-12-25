@@ -24,8 +24,8 @@ import pandas as pd
 from numba import njit
 
 HERE = Path(__file__).resolve().parent
-STRAT = HERE.parent
-sys.path.insert(0, str(STRAT / "stage2_breakout"))
+STRAT = HERE.parents[1]
+sys.path.insert(0, str(STRAT / "breakout_confluence_rules/stage2_breakout"))
 import ms_lib as MS  # noqa: E402
 
 PB, ME, CR, K, R2, BU = MS.PB, MS.ME, MS.CR, MS.K, MS.R2, MS.BU
@@ -225,6 +225,8 @@ def touch_queue(stage):
     import re
     from datetime import datetime
     q = STRAT.parent / "이틀_일괄실행_대기열.md"
+    if not q.exists():
+        return
     s = q.read_text(encoding="utf-8")
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     lines = s.split("\n")

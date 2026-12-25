@@ -19,6 +19,7 @@
 
 결과: quant/cache/fear_greed/base.pkl (같은 입력이면 같은 결과)
 """
+import os
 import sys
 import time
 from pathlib import Path
@@ -27,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 sys.path.insert(0, str(QUANT / "backfill"))
 sys.path.insert(0, str(QUANT))
 from bf_common import connect  # noqa: E402

@@ -3,6 +3,7 @@
 야후 'Close'는 이후 분할까지 반영된 값이라 그대로 쓰면 과거 시가총액이 틀린다.
 저장: cache/druck13f/splits/<티커>.pkl (Series: 날짜 → 분할비). 이어받기 가능.
 """
+import os
 import sys
 import time
 from pathlib import Path
@@ -11,7 +12,7 @@ import pandas as pd
 import yfinance as yf
 
 sys.stdout.reconfigure(encoding="utf-8")
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 C = QUANT / "cache" / "druck13f"
 PX = C / "px"
 SP = C / "splits"

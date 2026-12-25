@@ -6,6 +6,7 @@
   그 뒤 C.backtest 가 한국 거래일 하루를 더 민다(보수적).
 - 국내 현금 금리: FRED IR3TIB01KRM156N(한국 3개월 금리, 월). m월 값은 m+2월 1일부터 쓴다(발표 시차 보수적).
 """
+import os
 import sys
 from pathlib import Path
 
@@ -19,7 +20,7 @@ import data  # noqa: E402
 
 RES = HERE / "results"
 CH = HERE / "charts"
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 EXTRA = QUANT / "cache" / "fear_greed" / "v2_extra.pkl"
 
 PERIODS = {"전체": ("2007-01-01", "2026-12-31"), "2007~2015": ("2007-01-01", "2015-12-31"),

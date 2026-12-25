@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """CAN SLIM 보완 2~3용 추가 모듈: 손절 엔진·점수형 선택·요인 (cs_lib 를 고치지 않고 덧붙임)"""
+import os
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +9,7 @@ import pandas as pd
 import cs_lib as L
 
 E, F = L.E, L.F
-QUANT_FF = Path(r"C:\project\2_포트폴리오\quant\cache\druck13f\ff6_daily.pkl")
+QUANT_FF = (Path(os.environ.get("QUANT_HOME", "quant")) / "cache" / "druck13f" / "ff6_daily.pkl")
 
 
 def backtest_stop(R, rf_d, W, cost=0.0025, end=None, stop=0.08):

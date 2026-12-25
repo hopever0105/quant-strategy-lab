@@ -17,8 +17,8 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-STRAT = HERE.parent
-sys.path.insert(0, str(STRAT / "dl_candle_cnn"))
+STRAT = HERE.parents[1]
+sys.path.insert(0, str(STRAT / "deep_learning_five/dl_candle_cnn"))
 import cc_lib as C       # noqa: E402
 import eval_common as EC  # noqa: E402
 

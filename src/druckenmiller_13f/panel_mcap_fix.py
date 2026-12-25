@@ -13,6 +13,7 @@
   시총 = 고친 주식 수 × t0 실제 종가(panel 'close', 분할 전 원래 가격). 이 값으로 ey·bm·fcf_yield·ps 와 백분위를 다시 계산.
 원본 panel_ranked.pkl 은 건드리지 않고 results/panel_ranked_mcapfix.pkl 로 저장. 실행: python panel_mcap_fix.py
 """
+import os
 import sys
 from pathlib import Path
 
@@ -21,7 +22,7 @@ import pandas as pd
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\project\2_포트폴리오\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 FS = QUANT / "cache" / "druck13f" / "fs"
 SP = QUANT / "cache" / "druck13f" / "splits"
 DEI = "dei:EntityCommonStockSharesOutstanding"

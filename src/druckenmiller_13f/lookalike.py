@@ -15,6 +15,7 @@
 4) 그 분기에 안 고른 닮은꼴을 그가 나중에 산 비율
 결과: results/lookalike/*.csv, charts/lookalike_*.png
 """
+import os
 import json
 import sys
 from pathlib import Path
@@ -35,7 +36,7 @@ RES = HERE / "results"
 OUT = RES / "lookalike"
 OUT.mkdir(parents=True, exist_ok=True)
 CH = HERE / "charts"
-CACHE = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant\cache\druck13f")
+CACHE = (Path(os.environ.get("QUANT_HOME", "quant")) / "cache" / "druck13f")
 
 MATCH = ["pr_r12m", "pr_r3m", "pr_vol60", "pr_beta", "pr_mcap", "pr_rev_g_ttm", "pr_op_margin", "pr_ps"]
 K = 5

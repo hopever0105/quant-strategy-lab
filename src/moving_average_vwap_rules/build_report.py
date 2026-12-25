@@ -4,6 +4,7 @@
 그림은 ma_range_engulfing/charts 원래 그림 4장(내부 코드 이름 없음)과 vwap_bands/charts 의 v2_*.png(v2_charts.py, 코드 이름 뺀 새 그림)·원래 그림 2장.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -18,7 +19,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 ST = HERE.parent
 PB = HERE
-VW = ST / "vwap_bands"
+VW = ST / "moving_average_vwap_rules/vwap_bands"
 MODE = sys.argv[1] if len(sys.argv) > 1 else "초안"
 OUT = HERE / ("보고서_최종.docx" if MODE == "최종" else "보고서_초안.docx")
 NAVY = "1F3864"
@@ -552,6 +553,6 @@ P("다시 돌리기: strategies/ma_range_engulfing 에서 step0_base.py → step
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

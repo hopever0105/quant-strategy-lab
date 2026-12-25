@@ -36,7 +36,7 @@ def _load(name, path):
 
 S0 = _load("vw_step0", HERE / "step0_base.py")
 S2 = _load("vw_step2", HERE / "step2_rev2.py")
-ME3 = _load("me_step3", M.STRAT / "macd_variants" / "step3_rev3.py")     # liq_rank
+ME3 = _load("me_step3", M.STRAT / "oscillator_rules/macd_variants" / "step3_rev3.py")     # liq_rank
 OUT, GRID, LC, FIN, YR, RC = [], [], [], [], [], []
 B1, B2 = "V1 달 앵커 하단 밴드 장악형", "V2 다이나믹 앵커 눌림 장악형"
 COMBO = "결합 손절 없음 종목 200일선 위"

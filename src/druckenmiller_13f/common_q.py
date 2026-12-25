@@ -5,13 +5,14 @@
   12개월 수익률 분기 내 백분위 ≥ 60 · 200일선 위 · 매출 성장 백분위 ≥ 70 · 베타 ≥ 1.0 → 동일가중, 2분기 보유
 현금 수익: 미국 3개월 국채(DTB3), 한국 3개월 금리(IR3TIB01KRM156N) — 그 분기 시작 시점 값 / 4
 """
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 C = QUANT / "cache" / "druck13f"
 CB = HERE / "results" / "combo"
 SEG = {"us": {"학습": ("2011-12-31", "2018-12-31"), "검증": ("2019-01-01", "2021-12-31"), "테스트": ("2022-01-01", "2026-12-31")},

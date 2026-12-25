@@ -5,6 +5,7 @@
 - 잡음 되돌림 연도별은 5_후보_연도별_수익일기준.csv(수익이 난 날짜 기준)를 쓴다.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -609,6 +610,6 @@ B("WorldQuant BRAIN 탐색 후보(제출 안 함): 미국 단기 반전 근사 �
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

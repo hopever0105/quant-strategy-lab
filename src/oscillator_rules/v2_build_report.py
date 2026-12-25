@@ -4,6 +4,7 @@
 그림은 두 폴더 charts/v2_*.png(v2_charts.py, 내부 코드 이름·사람 이름 없는 새 그림)와 코드 이름이 없는 원래 그림 4장.
 실행: python v2_build_report.py 초안   /   python v2_build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -18,7 +19,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 ST = HERE.parent
 RS = HERE
-MD = ST / "macd_variants"
+MD = ST / "oscillator_rules/macd_variants"
 MODE = sys.argv[1] if len(sys.argv) > 1 else "초안"
 OUT = HERE / ("보고서_최종.docx" if MODE == "최종" else "보고서_초안.docx")
 NAVY = "1F3864"
@@ -545,6 +546,6 @@ P("다시 돌리기: strategies/rsi_trend_range 에서 step0_base.py → step0b_
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

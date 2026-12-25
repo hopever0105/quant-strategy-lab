@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """보고서: results/ → 유튜브_전략_시봉_재검증_보고서_초안.docx (+pdf). 숫자는 모두 results/ 에서 읽는다."""
+import os
 import json
 import sys
 from pathlib import Path
@@ -184,7 +185,7 @@ bullet("터틀 자산배분은 원래 일봉 ETF 시스템이라 이번 대상�
 
 doc.save(OUT)
 print(OUT)
-sys.path.insert(0, r"C:\Users\arlo0\OneDrive\바탕 화면\취업\jobapp")
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 try:
     from jobkit.common import to_pdf
     print(to_pdf(OUT))

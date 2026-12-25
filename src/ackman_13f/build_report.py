@@ -4,6 +4,7 @@
 성과 표는 CSV 를 직접 읽는다. 그림은 v2_charts.py 가 만든 charts/v2_1~v2_8.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -497,6 +498,6 @@ P("13F 수집은 ack_data.py, 백테스트는 step0_base.py → step0b_profile.p
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\project\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

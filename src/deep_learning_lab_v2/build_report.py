@@ -6,6 +6,7 @@
 그림: 범례에 내부 약칭이 찍힌 그림은 각 폴더 v2_charts.py 로 만든 v2_*.png 사용.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -354,6 +355,6 @@ P("다시 돌리기: fin_autoencoder 에서 step0_check.py → step1_base.py →
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

@@ -29,9 +29,9 @@ def _load(name, path):
 
 
 S0 = _load("tc_step0", HERE / "step0_base.py")
-CR2 = _load("cr_step2", M.STRAT / "cardwell_rsi" / "step2_rev2.py")
+CR2 = _load("cr_step2", M.STRAT / "oscillator_rules/rsi_trend_range" / "step2_rev2.py")
 CR2.M = M
-PB2 = _load("pb_step2", M.STRAT / "pitbull_ema" / "step2_rev2.py")
+PB2 = _load("pb_step2", M.STRAT / "moving_average_vwap_rules/ma_range_engulfing" / "step2_rev2.py")
 KF = CR2.KF
 OUT = []
 FAC, RV = CR2.FAC, CR2.RV

@@ -104,6 +104,15 @@ python src/heikin_ashi/heikin_scanner.py
 5. `src/value_screen/buffett_screen_backtest.py`
 
 **환경변수** (코드에 직접 쓰지 않습니다): `DB_PW`, `DART_KEY`, `KRX_ID`, `KRX_PW`
+
+**폴더 위치**도 환경변수로 받습니다. 정하지 않으면 실행한 폴더 아래의 기본 이름을 찾습니다.
+
+| 환경변수 | 가리키는 폴더 | 기본값 |
+|---|---|---|
+| `QUANT_HOME` | 시세·재무 캐시가 든 데이터 폴더 (이름은 `quant`) | `quant` |
+| `DL_RESULTS_HOME` | 이전 딥러닝 실험 결과 폴더 | `dl_results` |
+| `JOBKIT_HOME` | 보고서 만드는 개인 도구 (`build_report.py`만 씀, 백테스트에는 필요 없음) | `jobkit_home` |
+
 윈도우: `setx DB_PW "비밀번호"` 실행 후 Spyder를 다시 켭니다.
 
 **DB 테이블**: `kor_ticker`, `kor_price`, `kor_fs`, `kor_sector`, `crawl_log`, `dart_corp`, `dart_fs`, `kor_delisted`, `kor_price_delisted`

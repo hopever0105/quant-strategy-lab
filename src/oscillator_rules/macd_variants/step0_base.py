@@ -25,7 +25,7 @@ def _load(name, path):
     return m
 
 
-CS0 = _load("cr_step0", M.STRAT / "rsi_trend_range" / "step0_base.py")
+CS0 = _load("cr_step0", M.STRAT / "oscillator_rules/rsi_trend_range" / "step0_base.py")
 CS0.M = M                      # evaluate가 결과를 이 폴더(results)에 저장하도록
 OUT, ROWS = CS0.OUT, CS0.ROWS
 evaluate = CS0.evaluate
@@ -51,7 +51,7 @@ def runlen(B, U):
 
 
 def main():
-    KS = _load("kl_step0", M.STRAT / "double_bollinger_rsi" / "step0_base.py")
+    KS = _load("kl_step0", M.STRAT / "bollinger_chart_rules/double_bollinger_rsi" / "step0_base.py")
     mk = {"KR": M.market("KR"), "US": M.market("US")}
     old = K.RES
     K.RES = M.RES                      # 기준값 표(0_kr_baseline.csv)를 이 폴더에 저장

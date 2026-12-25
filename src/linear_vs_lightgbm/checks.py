@@ -19,6 +19,7 @@ from step4_r3 import BUF
 
 sys.stdout.reconfigure(encoding="utf-8")
 M, E, CB, T = A.M, A.E, A.CB, A.T
+A.OUT.mkdir(exist_ok=True)
 job, name = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "KR")
 mk = M.market(name); bf = BUF[name]
 KEY = ["d", "code", "ret", "rk", "t1"]

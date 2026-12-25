@@ -4,6 +4,7 @@
 그림: 누적 수익 v2_1_cum_*.png(로그 축 눈금 글자 고침)·주변값 열지도 v2_4_grid.png(겹친 눈금 글자 고침, 시총 500 추가)는 v2_charts.py 가 새로 그림, 나머지는 charts/ 원래 그림.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -443,6 +444,6 @@ P("다시 돌리기: 이 폴더에서 step0_base.py → step1_rev1.py → step2_
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\project\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

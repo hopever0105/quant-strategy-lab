@@ -61,7 +61,7 @@ def evaluate(name, mk, tr, tag, cost, prefix):
 
 
 def main():
-    sys.path.insert(0, str(B.STRAT / "double_bollinger_rsi"))
+    sys.path.insert(0, str(B.STRAT / "bollinger_chart_rules/double_bollinger_rsi"))
     import step0_base as KS
     mk = {"KR": B.market("KR"), "US": B.market("US")}
     KS.baseline(mk["KR"], mk["US"])

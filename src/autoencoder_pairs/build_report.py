@@ -2,6 +2,7 @@
 """B-24 오토인코더 짝 매매(2-24) 보고서. 숫자는 결과기록.md 와 results/ 에서만. 추가 점검 step4_checks.py, 그림 v2_charts.py.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -330,6 +331,6 @@ P("autoencoder_pairs 폴더에서 ae_worker.py(시드별 학습), cm_build.py(�
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\project\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

@@ -3,6 +3,7 @@
 → 드러켄밀러_13F_종합보고서_초안.docx (+pdf). '최종'이면 드러켄밀러_13F_종합보고서.docx
 실행: python build_report_full.py [최종]
 숫자는 results/ 와 ../order_backlog/results/ 의 csv에서 읽는다. csv로 남지 않은 몇 개(진행상황.md·신호 장부에 기록된 값)는 출처를 주석으로 단다."""
+import os
 import sys
 from pathlib import Path
 
@@ -845,7 +846,7 @@ bullet("다음 단계: 한국 신호 규칙을 지금 상태로 고정하고 202
 doc.save(OUT)
 print(OUT)
 try:
-    sys.path.insert(0, r"C:\Users\arlo0\OneDrive\바탕 화면\취업\jobapp")
+    sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
     from jobkit.common import to_pdf
     print(to_pdf(OUT))
 except Exception as e:  # noqa

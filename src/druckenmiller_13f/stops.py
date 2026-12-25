@@ -10,6 +10,7 @@
 비용: 사고팔 때 편도 (미국 0.1%, 코스피 0.25%)
 결과: results/stops/*.csv
 """
+import os
 import sys
 from pathlib import Path
 
@@ -24,7 +25,7 @@ from features import load_px  # noqa: E402
 
 OUT = HERE / "results" / "stops"
 OUT.mkdir(parents=True, exist_ok=True)
-CA = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant\cache")
+CA = (Path(os.environ.get("QUANT_HOME", "quant")) / "cache")
 
 
 def prices(mk, codes):

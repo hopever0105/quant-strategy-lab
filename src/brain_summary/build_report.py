@@ -3,6 +3,7 @@
 새 백테스트 없음. 숫자는 결과기록에 적힌 값만 쓰고, 아래 CHECK 목록의 문자열이 출처 파일에 그대로 있는지 assert 로 확인한다.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -382,6 +383,6 @@ B("검증된 신호 장부: 1장 27·37번(한국 쓸 만함), 2장 30번 무효
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

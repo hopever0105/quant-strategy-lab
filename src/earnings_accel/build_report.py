@@ -2,6 +2,7 @@
 """이익 가속도 전략 — 7) 보고서: results/ → 보고서_초안.docx (+pdf).
 실행: python build_report.py [최종]  ('최종'이면 이익가속도_전략_보고서.docx)
 숫자는 모두 results/ 의 csv·json 에서 읽는다(손으로 적은 숫자는 하이닉스 시총·컨센서스 출처 문장뿐)."""
+import os
 import json
 import sys
 from pathlib import Path
@@ -363,7 +364,7 @@ bullet("다음 단계: 공시보다 앞서는 자료로 같은 가설을 다시 
 doc.save(OUT)
 print(OUT)
 try:
-    sys.path.insert(0, r"C:\Users\arlo0\OneDrive\바탕 화면\취업\jobapp")
+    sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
     from jobkit.common import to_pdf
     print(to_pdf(OUT))
 except Exception as e:  # noqa

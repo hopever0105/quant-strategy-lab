@@ -10,6 +10,7 @@
 - cache/druck13f/fs/<cik>.csv.gz (필요 계정만 추린 XBRL 사실: concept, start, end, val, filed, form, fp)
 진행 로그: quant/logs/druck13f.log
 """
+import os
 import gzip
 import io
 import json
@@ -23,7 +24,7 @@ import yfinance as yf
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 C = QUANT / "cache" / "druck13f"
 PX = C / "px"
 FS = C / "fs"

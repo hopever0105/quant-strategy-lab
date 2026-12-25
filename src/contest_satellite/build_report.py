@@ -4,6 +4,7 @@
 차트 4(1차 거름 후보 막대)는 1_거름_요약.csv 를 그린 것(새 계산 아님).
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import re
 import sys
 from pathlib import Path
@@ -447,6 +448,6 @@ if MODE == "공개":   # 공개 저장소 규칙: 주최사명 빼기
                     _fix(par)
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

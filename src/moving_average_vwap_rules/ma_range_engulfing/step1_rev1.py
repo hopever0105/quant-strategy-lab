@@ -31,7 +31,7 @@ def _load(name, path):
 
 
 S0 = _load("pb_step0", HERE / "step0_base.py")
-CR1 = _load("cr_step1", M.STRAT / "rsi_trend_range" / "step1_rev1.py")
+CR1 = _load("cr_step1", M.STRAT / "oscillator_rules/rsi_trend_range" / "step1_rev1.py")
 CR1.M = M
 OUT, QK = [], CR1.QK
 BASE = "PB 영상 규칙"

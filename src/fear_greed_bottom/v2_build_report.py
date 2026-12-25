@@ -2,6 +2,7 @@
 """공포탐욕지수 바닥 검증 보고서 초안: results/ + charts/ → 보고서_초안.docx (+pdf)
 숫자는 결과기록.md 와 results/*.csv 에서만 가져온다. 이미 보고서_초안.docx 가 있으면 보고서_초안_v2.docx 로 저장.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -499,6 +500,6 @@ doc.save(OUT)
 print("저장:", OUT)
 
 if True:
-    sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\jobapp")))
+    sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
     from jobkit.common import to_pdf
     print("PDF:", to_pdf(OUT))

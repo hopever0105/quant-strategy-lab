@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-STRAT = HERE.parent
+STRAT = HERE.parents[1]
 sys.path.insert(0, str(STRAT / "bollinger_chart_rules/double_bollinger_rsi"))
 sys.path.insert(0, str(STRAT / "ml_tree_rank"))
 import kl_lib as KL    # noqa: E402

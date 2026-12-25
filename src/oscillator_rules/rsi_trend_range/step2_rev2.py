@@ -32,8 +32,8 @@ def _load(name, path):
 
 
 S0 = _load("cr_step0", HERE / "step0_base.py")
-KF = _load("kl_step3", M.STRAT / "double_bollinger_rsi" / "step3_rev3.py")
-BS1 = _load("bu_step1", M.STRAT / "band_upgrade" / "step1_rev1.py")
+KF = _load("kl_step3", M.STRAT / "bollinger_chart_rules/double_bollinger_rsi" / "step3_rev3.py")
+BS1 = _load("bu_step1", M.STRAT / "bollinger_chart_rules/band_upgrade" / "step1_rev1.py")
 OUT, FAC, RV = [], [], []
 
 

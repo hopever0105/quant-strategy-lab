@@ -25,8 +25,8 @@ import pandas as pd
 from numba import njit
 
 HERE = Path(__file__).resolve().parent
-STRAT = HERE.parent
-sys.path.insert(0, str(STRAT / "double_bollinger_rsi"))
+STRAT = HERE.parents[1]
+sys.path.insert(0, str(STRAT / "bollinger_chart_rules/double_bollinger_rsi"))
 import kl_lib as K  # noqa: E402
 import step2_rev2 as R2  # noqa: E402
 

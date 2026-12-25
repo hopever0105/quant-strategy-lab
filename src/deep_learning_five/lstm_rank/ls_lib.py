@@ -20,8 +20,8 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-STRAT = HERE.parent
-sys.path.insert(0, str(STRAT / "dl_indicator_grid"))
+STRAT = HERE.parents[1]
+sys.path.insert(0, str(STRAT / "deep_learning_five/dl_indicator_grid"))
 import ig_lib as IG  # noqa: E402
 
 C, EC, CB, E, M = IG.C, IG.EC, IG.CB, IG.E, IG.M

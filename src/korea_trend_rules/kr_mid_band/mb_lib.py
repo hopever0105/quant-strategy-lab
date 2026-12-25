@@ -5,8 +5,8 @@ import sys, time
 from pathlib import Path
 import numpy as np, pandas as pd, statsmodels.api as sm
 from numba import njit, prange
-HERE = Path(__file__).resolve().parent; STRAT = HERE.parent
-for q in ("cardwell_rsi", "dual_momentum"): sys.path.insert(0, str(STRAT / q))
+HERE = Path(__file__).resolve().parent; STRAT = HERE.parents[1]
+for q in ("oscillator_rules/rsi_trend_range", "dual_momentum"): sys.path.insert(0, str(STRAT / q))
 import cr_lib as CR  # noqa: E402
 K = CR.K
 RES, CH, W = HERE / "results", HERE / "charts", HERE / "work"

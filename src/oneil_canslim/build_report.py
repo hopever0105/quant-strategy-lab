@@ -4,6 +4,7 @@
 그림: 모두 v2_charts.py 가 새로 그린 charts/v2_*.png(누적 로그 눈금·조건 빼기 깨진 글자·손절 범례 고침, 나머지는 제목의 내부 약칭을 풀어 씀, 값은 같은 CSV).
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -431,6 +432,6 @@ P("다시 돌리기: 이 폴더에서 cs_data.py → step0_base.py → step1_rev
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\project\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

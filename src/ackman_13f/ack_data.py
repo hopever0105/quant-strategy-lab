@@ -8,6 +8,7 @@
 - 시세: quant/cache/druck13f/px (야후 수정종가) 재사용, 없으면 quant/cache/ackman13f/px 에 새로 받기.
 결과: results/holdings_stage0.csv (분기·공시일·CUSIP·티커·평가액·주식수)
 """
+import os
 import json
 import sys
 import time
@@ -24,7 +25,7 @@ STRAT = HERE.parent
 sys.path.insert(0, str(STRAT / "druckenmiller_13f"))
 from sec13f import parse_xml_table, parse_txt_table, strip_ns  # noqa: E402
 
-QUANT = Path(r"C:\project\2_포트폴리오\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 OLD = QUANT / "cache" / "druck13f" / "raw_others" / "Pershing Square.csv"
 C = QUANT / "cache" / "ackman13f"
 RAW = C / "raw"

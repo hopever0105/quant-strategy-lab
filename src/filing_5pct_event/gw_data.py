@@ -9,6 +9,7 @@
     SEC 공정 사용 규칙: 일반 User-Agent, 초당 10회 미만.
 실행: python gw_data.py dart | sec
 """
+import os
 import gzip
 import json
 import sys
@@ -19,7 +20,7 @@ from pathlib import Path
 import requests
 
 sys.stdout.reconfigure(encoding="utf-8")
-QUANT = Path(r"C:\project\2_포트폴리오\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 sys.path.insert(0, str(QUANT / "backfill"))
 from bf_common import env  # noqa: E402
 

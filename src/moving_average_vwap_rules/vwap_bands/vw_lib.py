@@ -35,8 +35,8 @@ import pandas as pd
 from numba import njit
 
 HERE = Path(__file__).resolve().parent
-STRAT = HERE.parent
-sys.path.insert(0, str(STRAT / "ma_range_engulfing"))
+STRAT = HERE.parents[1]
+sys.path.insert(0, str(STRAT / "moving_average_vwap_rules/ma_range_engulfing"))
 import pb_lib as PB  # noqa: E402
 
 ME, CR, K, R2, BU = PB.ME, PB.CR, PB.K, PB.R2, PB.BU
@@ -251,6 +251,8 @@ def touch_queue(stage):
     import re
     from datetime import datetime
     q = STRAT.parent / "이틀_일괄실행_대기열.md"
+    if not q.exists():
+        return
     s = q.read_text(encoding="utf-8")
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     lines = s.split("\n")

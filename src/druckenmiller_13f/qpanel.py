@@ -9,6 +9,7 @@
            DART 연간 재무(fy 재무는 fy+1년 4월부터), 상장폐지 포함 종가(ohlc_clean)
 결과: results/combo/qpanel_us.pkl, qpanel_kr.pkl, qret_us.pkl(분기×종목 수익률), qret_kr.pkl
 """
+import os
 import sys
 from pathlib import Path
 
@@ -21,7 +22,7 @@ sys.path.insert(0, str(HERE))
 from features import load_px  # noqa: E402
 from rule_bt import load_panel  # noqa: E402
 
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 CA = QUANT / "cache"
 OUT = HERE / "results" / "combo"
 OUT.mkdir(parents=True, exist_ok=True)

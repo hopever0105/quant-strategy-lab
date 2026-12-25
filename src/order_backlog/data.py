@@ -7,6 +7,7 @@
       + 코스피 상위 200 대용 분기 패널(qpanel.py kr). 시세: quant/cache/ohlc_clean.pkl(상장폐지 포함, 가격 단절 보정본).
 결과: data/us_panel.pkl, data/kr_panel.pkl, data/check.txt(수정주가 점검)
 """
+import os
 import sys
 from pathlib import Path
 
@@ -17,7 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
 DR = HERE.parent / "druckenmiller_13f"
 sys.path.insert(0, str(DR))
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 DATA = HERE / "data"
 DATA.mkdir(exist_ok=True)
 

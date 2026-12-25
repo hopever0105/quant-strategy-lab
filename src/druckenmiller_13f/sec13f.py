@@ -7,6 +7,7 @@
   텍스트 정정은 내용 보고 판단(로그에 남김).
 결과: results/holdings_raw.csv (분기·CUSIP·종목명·클래스·평가액·주식수·PUT/CALL)
 """
+import os
 import json
 import re
 import sys
@@ -19,7 +20,7 @@ from lxml import etree
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 RAW = QUANT / "cache" / "druck13f" / "raw"
 RAW.mkdir(parents=True, exist_ok=True)
 OUT = HERE / "results"

@@ -29,6 +29,7 @@
 포트폴리오: 자리 K개(기본 20), 진입 때 자본의 1/K, 빈자리는 현금(무위험 금리). 같은 날 후보가 많으면 M1·M3는 63일 수익률 높은 순,
 M2는 RSI 낮은 순.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -37,8 +38,8 @@ import pandas as pd
 from numba import njit
 
 HERE = Path(__file__).resolve().parent
-STRAT = HERE.parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\2_포트폴리오\quant")
+STRAT = HERE.parents[1]
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 sys.path.insert(0, str(QUANT))
 sys.path.insert(0, str(QUANT / "backfill"))
 sys.path.insert(0, str(STRAT / "bollinger_meanrev"))

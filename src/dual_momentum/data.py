@@ -13,6 +13,7 @@
 - SPY  : us_price 의 SPY 수정종가
 - 무위험: FRED 3개월 국채(DTB3, 일별 연 %)
 """
+import os
 import sys
 import warnings
 from pathlib import Path
@@ -24,7 +25,7 @@ warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
 JOB = next((p for p in HERE.parents if (p / "quant" / "krx_guard.py").exists()), None)
 if JOB is None:   # 실제 위치(04_포트폴리오_작업원본)에서 실행할 때
-    JOB = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업")
+    JOB = Path(os.environ.get("QUANT_HOME", "quant")).parent
 QUANT = JOB / "quant"
 CACHE = QUANT / "cache"
 OUT = HERE / "results"

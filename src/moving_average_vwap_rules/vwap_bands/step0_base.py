@@ -24,7 +24,7 @@ def _load(name, path):
     return m
 
 
-CS0 = _load("cr_step0", M.STRAT / "rsi_trend_range" / "step0_base.py")
+CS0 = _load("cr_step0", M.STRAT / "oscillator_rules/rsi_trend_range" / "step0_base.py")
 CS0.M = M
 OUT, ROWS = CS0.OUT, CS0.ROWS
 evaluate = CS0.evaluate
@@ -53,7 +53,7 @@ def band_check(name, m, I, B, tag, U):
 
 
 def main():
-    KS = _load("kl_step0", M.STRAT / "double_bollinger_rsi" / "step0_base.py")
+    KS = _load("kl_step0", M.STRAT / "bollinger_chart_rules/double_bollinger_rsi" / "step0_base.py")
     mk = {"KR": M.market("KR"), "US": M.market("US")}
     old = K.RES
     K.RES = M.RES

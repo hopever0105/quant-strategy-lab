@@ -18,7 +18,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 STRAT = HERE.parent
-sys.path.insert(0, str(STRAT / "cond_autoencoder"))
+sys.path.insert(0, str(STRAT / "autoencoder_trio/cond_autoencoder"))
 sys.path.insert(0, str(STRAT / "ml_tree_rank"))
 import ca_lib as CA   # noqa: E402
 import tr_lib as T    # noqa: E402
@@ -30,7 +30,7 @@ CHART = HERE / "charts"
 CHART.mkdir(exist_ok=True)
 WORK = HERE / "work"
 WORK.mkdir(exist_ok=True)
-CAW = STRAT / "cond_autoencoder" / "work"
+CAW = STRAT / "autoencoder_trio/cond_autoencoder" / "work"
 
 month_frame = CA.month_frame
 pack = CA.pack

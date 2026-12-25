@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE))
 import kl_lib as K  # noqa: E402
 import step2_rev2 as R2  # noqa: E402
 
-STRAT = HERE.parent
+STRAT = HERE.parents[1]
 QUANT = K.QUANT
 OUT, ROWS, YR, FAC, CL = [], [], [], [], []
 

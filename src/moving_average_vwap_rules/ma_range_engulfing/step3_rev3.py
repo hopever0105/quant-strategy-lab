@@ -36,7 +36,7 @@ def _load(name, path):
 
 S0 = _load("pb_step0", HERE / "step0_base.py")
 S2 = _load("pb_step2", HERE / "step2_rev2.py")
-ME3 = _load("me_step3", M.STRAT / "macd_variants" / "step3_rev3.py")     # liq_rank
+ME3 = _load("me_step3", M.STRAT / "oscillator_rules/macd_variants" / "step3_rev3.py")     # liq_rank
 OUT, GRID, LC, FIN, YR, RC = [], [], [], [], [], []
 BASE = "PB 영상 규칙"
 

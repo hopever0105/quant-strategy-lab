@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 # 이 프로젝트 폴더. heikin_scanner_v2.py 의 BASE_DIR 과 반드시 같은 경로로 맞출 것
-BASE_DIR = r'C:\Users\arlo0\OneDrive\바탕 화면\포트폴리오용 코드\heikinashi_method'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)           # 작업 폴더가 어디든 heikin_scanner_v2.py 를 찾을 수 있게
 

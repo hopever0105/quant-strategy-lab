@@ -6,6 +6,7 @@
 - 지수: 야후 ^KS11(코스피), ^KQ11(코스닥) — FinanceDataReader, 캐시 quant/cache/kullamaggie/
 - 현금 금리: FRED 한국 3개월 금리(래리 검증 캐시)
 """
+import os
 import sys
 import time
 import warnings
@@ -19,7 +20,7 @@ warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
 JOB = next((p for p in [Path.cwd(), *Path.cwd().parents, *HERE.parents] if (p / "quant" / "ohlc_panel.py").exists()), None)
 if JOB is None:
-    JOB = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업")
+    JOB = Path(os.environ.get("QUANT_HOME", "quant")).parent
 QUANT = JOB / "quant"
 sys.path.insert(0, str(QUANT))
 import ohlc_panel  # noqa: E402

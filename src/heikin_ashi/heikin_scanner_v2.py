@@ -31,7 +31,7 @@ import pandas_ta as ta
 
 # =========================== [설정] ===========================
 # 이 프로젝트 폴더 (파일 읽기/쓰기는 전부 이 폴더 안에서 함). 폴더 위치를 옮기면 이 줄만 고치면 됨
-BASE_DIR = r'C:\Users\arlo0\OneDrive\바탕 화면\포트폴리오용 코드\heikinashi_method'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
 def P(filename):

@@ -15,3 +15,13 @@ tvdatafeed-enhanced
 yahooquery
 finance-datareader
 matplotlib
+scipy
+scikit-learn
+statsmodels
+lightgbm
+torch
+tensorflow
+yfinance
+python-dotenv
+python-docx
+numba

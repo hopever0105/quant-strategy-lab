@@ -30,7 +30,7 @@ def _load(name, path):
     return m
 
 
-KF = _load("kl_step3", M.STRAT / "double_bollinger_rsi" / "step3_rev3.py")
+KF = _load("kl_step3", M.STRAT / "bollinger_chart_rules/double_bollinger_rsi" / "step3_rev3.py")
 
 
 def p(s):

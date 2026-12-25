@@ -2,6 +2,7 @@
 """코스피 선행 지표 — 1) 데이터. MySQL stock_db(ecos_data·macro_series·macro_price)만 읽는다. KRX 요청 없음.
 결과: data/raw_monthly.pkl (월말 기준 원자료, 발표 시차 적용 전), data/kospi_annual.pkl, data/exports_annual.pkl
 """
+import os
 import sys
 from pathlib import Path
 
@@ -11,7 +12,7 @@ import pymysql
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 DATA = HERE / "data"
 DATA.mkdir(exist_ok=True)
 

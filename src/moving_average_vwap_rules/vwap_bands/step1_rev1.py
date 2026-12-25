@@ -34,7 +34,7 @@ def _load(name, path):
 
 
 S0 = _load("vw_step0", HERE / "step0_base.py")
-CR1 = _load("cr_step1", M.STRAT / "rsi_trend_range" / "step1_rev1.py")
+CR1 = _load("cr_step1", M.STRAT / "oscillator_rules/rsi_trend_range" / "step1_rev1.py")
 CR1.M = M
 OUT, QK = [], CR1.QK
 B1, B2 = "V1 달 앵커 하단 밴드 장악형", "V2 다이나믹 앵커 눌림 장악형"

@@ -303,7 +303,7 @@ create table kor_ticker
 import pymysql
 
 con = pymysql.connect(user='root',
-                      passwd='handdmom1!',
+                      passwd=os.environ['DB_PW'],
                       host='127.0.0.1',
                       db='stock_db',
                       charset='utf8')
@@ -419,7 +419,7 @@ create table kor_sector
 import pymysql
 
 con = pymysql.connect(user='root',
-                      passwd='handdmom1!',
+                      passwd=os.environ['DB_PW'],
                       host='127.0.0.1',
                       db='stock_db',
                       charset = 'utf8')
@@ -449,7 +449,7 @@ con.close()
 from sqlalchemy import create_engine 
 import pandas as pd 
 
-engine = create_engine('mysql+pymysql://root:handdmom1!@127.0.0.1:3306/stock_db')
+engine = create_engine(f"mysql+pymysql://root:{os.environ['DB_PW']}@127.0.0.1:3306/stock_db")
 # create_engine() 함수를 통해 데이터베이스 접속을 위한 엔진 만들기
 
 query = """
@@ -536,9 +536,9 @@ from tqdm import tqdm
 from io import BytesIO
 
 #DB연결
-engine = create_engine('mysql+pymysql://root:handdmom1!@127.0.0.1:3306/stock_db')
+engine = create_engine(f"mysql+pymysql://root:{os.environ['DB_PW']}@127.0.0.1:3306/stock_db")
 con= pymysql.connect (user= 'root',
-                      passwd= 'handdmom1!',
+                      passwd= os.environ['DB_PW'],
                       host = '127.0.0.1',
                       db='stock_db',
                       charset = 'utf8')
@@ -640,7 +640,7 @@ import re
 import time
 from tqdm import tqdm
 
-engine = create_engine('mysql+pymysql://root:handdmom1!@127.0.0.1:3306/stock_db')
+engine = create_engine(f"mysql+pymysql://root:{os.environ['DB_PW']}@127.0.0.1:3306/stock_db")
 query = """
 select * from kor_ticker 
 where 기준일 = (select max(기준일) from kor_ticker)
@@ -813,9 +813,9 @@ from tqdm import tqdm
 import time
 
 # DB 연결                                                                      # 1) DB에 연결한다.
-engine = create_engine('mysql+pymysql://root:handdmom1!@127.0.0.1:3306/stock_db')
+engine = create_engine(f"mysql+pymysql://root:{os.environ['DB_PW']}@127.0.0.1:3306/stock_db")
 con = pymysql.connect(user='root',
-                      passwd='handdmom1!',
+                      passwd=os.environ['DB_PW'],
                       host='127.0.0.1',
                       db='stock_db',
                       charset='utf8')
@@ -938,7 +938,7 @@ from sqlalchemy import create_engine
 import pandas as pd
 
 # DB 연결                                                                         # 1) DB에 연결한다.
-engine = create_engine('mysql+pymysql://root:handdmom1!@127.0.0.1:3306/stock_db')
+engine = create_engine(f"mysql+pymysql://root:{os.environ['DB_PW']}@127.0.0.1:3306/stock_db")
 
 # 티커 리스트                                                                     # 2) 티커 리스트를 불러온다.
 ticker_list = pd.read_sql("""
@@ -1046,9 +1046,9 @@ import pandas as pd
 import numpy as np
 
 # DB 연결                                                                      # 1) DB에 연결한다.
-engine = create_engine('mysql+pymysql://root:handdmom1!@127.0.0.1:3306/stock_db')
+engine = create_engine(f"mysql+pymysql://root:{os.environ['DB_PW']}@127.0.0.1:3306/stock_db")
 con = pymysql.connect(user='root',
-                      passwd='handdmom1!',
+                      passwd=os.environ['DB_PW'],
                       host='127.0.0.1',
                       db='stock_db',
                       charset='utf8')

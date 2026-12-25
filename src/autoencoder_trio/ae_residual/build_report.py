@@ -4,6 +4,7 @@
 새 그림(v2_)은 results 에서만 그린다(내부 설정 이름이 찍힌 옛 그림 대신).
 실행(이 폴더에서): python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -476,6 +477,6 @@ B("WorldQuant BRAIN 탐색 후보(제출 안 함): ① 반전 + 경로 이탈 �
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\송호빈\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

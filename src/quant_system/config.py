@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 
 # 노트북 경로(환경변수 QUANT_HOME 으로 바꿀 수 있음)
-QUANT_HOME = Path(os.environ.get("QUANT_HOME", r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant"))
+QUANT_HOME = Path(os.environ.get("QUANT_HOME", "quant"))
 SYSTEM_HOME = Path(os.environ.get("SYSTEM_HOME", Path(__file__).resolve().parent))
 OUT_DIR = SYSTEM_HOME / "결과"
 

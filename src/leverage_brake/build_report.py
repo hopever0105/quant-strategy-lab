@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """보고서: results/ → 보고서_초안.docx / 최종이면 레버리지_적립식_브레이크_검증_보고서.docx (+ PDF)
 python build_report.py [최종]"""
+import os
 import sys
 from pathlib import Path
 
@@ -56,7 +57,7 @@ def g(df, **kw):
 
 
 # ------------------------------------------------------------ 차트
-real = pd.read_pickle(Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant\cache\leverage_brake.pkl"))["real"]
+real = pd.read_pickle((Path(os.environ.get("QUANT_HOME", "quant")) / "cache" / "leverage_brake.pkl"))["real"]
 sys.path.insert(0, str(HERE))
 import data as LD  # noqa: E402
 

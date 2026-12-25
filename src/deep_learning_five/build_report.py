@@ -2,6 +2,7 @@
 """B-25 딥러닝 순위·LSTM 5종(1-8~1-12) 묶음 보고서. 숫자는 다섯 폴더 results/ 와 이 폴더 results/ 에서만. 추가 점검 checks.py, 그림 v2_charts.py.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -363,6 +364,6 @@ P("신경망 학습 코드와 순서는 deep_learning_five/dl_candle_cnn, deep_l
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\project\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))

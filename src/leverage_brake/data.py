@@ -6,6 +6,7 @@
 - 나스닥100 배당: QQQ 수정종가 ÷ 종가로 배당일 수익을 구해 1999년 이후 그대로, 그 전은 연 0.6% 가정
 - 합성 L배 일간 수익 = L × (지수 수익 + 배당) − (L − 1) × (전날 단기금리 + 차입 가산 0.4%) / 252 − 보수 / 252
 """
+import os
 import sys
 from pathlib import Path
 
@@ -13,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-QUANT = Path(r"C:\Users\arlo0\OneDrive\바탕 화면\취업\quant")
+QUANT = Path(os.environ.get("QUANT_HOME", "quant"))
 sys.path.insert(0, str(QUANT / "backfill"))
 import importlib.util  # noqa: E402
 

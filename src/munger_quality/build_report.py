@@ -4,6 +4,7 @@
 미국은 실제로 종목을 산 2013-04 이후 같은 기간으로 맞춘 step4_common.py·step5_corner.py 결과를 쓴다. 그림은 v2_charts.py.
 실행: python build_report.py 초안   /   python build_report.py 최종
 """
+import os
 import sys
 from pathlib import Path
 
@@ -485,6 +486,6 @@ P("r2_mcapfix 폴더에서 python v2_run_mcapfix.py panel을 실행한 뒤, pyth
 
 doc.save(OUT)
 print("저장:", OUT)
-sys.path.insert(0, str(Path(r"C:\project\1_취업\jobapp")))
+sys.path.insert(0, os.environ.get("JOBKIT_HOME", "jobkit_home"))
 from jobkit.common import to_pdf  # noqa: E402
 print("PDF:", to_pdf(OUT))
